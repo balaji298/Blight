@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Blight | 30 Min Men's Wear Delivery</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: #FAFAFA;
+      color: #1C1C1C;
+    }
+
+    header {
+      background: #F8CB46;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .location-bar {
+      background: #fff;
+      padding: 6px 12px;
+      border-radius: 16px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .login-btn {
+      background: white;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .delivery-info {
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .stores {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      padding: 0 16px 30px;
+    }
+
+    .store-card {
+      position: relative;
+      background: #fff;
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .store-card img {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+    }
+
+    .store-name {
+      font-size: 16px;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+
+    .store-location {
+      font-size: 13px;
+      color: #6B6B6B;
+    }
+
+    .delivery-badge {
+      margin-top: 8px;
+      display: inline-block;
+      padding: 4px 10px;
+      background: #E9F7EF;
+      color: #0C831F;
+      font-size: 12px;
+      border-radius: 12px;
+    }
+
+    .status {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 4px 10px;
+      font-size: 12px;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+
+    .open { background: #E9F7EF; color: #0C831F; }
+    .closed { background: #FDECEC; color: #D93025; }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+      display: none;
+    }
+
+    .bottom-sheet {
+      position: fixed;
+      bottom: -100%;
+      left: 0;
+      width: 100%;
+      background: #fff;
+      border-radius: 20px 20px 0 0;
+      padding: 16px;
+      transition: 0.3s;
+    }
+
+    .bottom-sheet.open { bottom: 0; }
+
+    .area-item {
+      padding: 14px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .area-item:hover {
+      background: #F2F2F2;
+    }
+
+    .store-link {
+      text-decoration: none;
+      color: inherit;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Blight</h1>
+
+  <div class="location-bar" onclick="openSheet()">
+    📍 <span id="areaText">Select Area, Vijayawada</span>
+  </div>
+
+  <div class="login-btn" onclick="goLogin()">Login</div>
+</header>
+
+<section class="delivery-info">
+  <h2>⚡ 30 min delivery</h2>
+  <p>Men’s wear from nearby Vijayawada stores</p>
+</section>
+
+<section class="stores" id="storeList">
+
+  <a href="store.html" class="store-link store" data-area="Benz Circle">
+    <div class="store-card">
+      <span class="status open">Open</span>
+      <img src="AA Fashion.jpeg">
+      <div class="store-name">AA Fashions</div>
+      <div class="store-location">Benz Circle</div>
+      <div class="delivery-badge">25–30 mins</div>
+    </div>
+  </a>
+
+  <a href="store.html" class="store-link store" data-area="One Town">
+    <div class="store-card">
+      <span class="status open">Open</span>
+      <img src="back bench.jpeg">
+      <div class="store-name">Back Branch</div>
+      <div class="store-location">One Town</div>
+      <div class="delivery-badge">20–25 mins</div>
+    </div>
+  </a>
+
+  <a href="store.html" class="store-link store" data-area="Patamata">
+    <div class="store-card">
+      <span class="status closed">Closed</span>
+      <img src="fashion park.jpeg">
+      <div class="store-name">RK Mens Collections</div>
+      <div class="store-location">Patamata</div>
+      <div class="delivery-badge">Opens at 9:00 AM</div>
+    </div>
+  </a>
+
+  <a href="store.html" class="store-link store" data-area="Benz Circle">
+    <div class="store-card">
+      <span class="status open">Open</span>
+      <img src="waves.jpeg">
+      <div class="store-name">City Style</div>
+      <div class="store-location">Benz Circle</div>
+      <div class="delivery-badge">15–20 mins</div>
+    </div>
+  </a>
+
+</section>
+
+<div class="overlay" id="overlay" onclick="closeSheet()"></div>
+
+<div class="bottom-sheet" id="sheet">
+  <h3>Select your area</h3>
+
+  <div class="area-item" onclick="selectArea('Benz Circle')">Benz Circle</div>
+  <div class="area-item" onclick="selectArea('One Town')">One Town</div>
+  <div class="area-item" onclick="selectArea('Patamata')">Patamata</div>
+</div>
+
+<script>
+  function goLogin() {
+    window.location.href = "login.html";
+  }
+
+  function openSheet() {
+    sheet.classList.add("open");
+    overlay.style.display = "block";
+  }
+
+  function closeSheet() {
+    sheet.classList.remove("open");
+    overlay.style.display = "none";
+  }
+
+  function selectArea(area) {
+    document.getElementById("areaText").innerText = area + ", Vijayawada";
+    sessionStorage.setItem("blightArea", area);
+    filterStores(area);
+    closeSheet();
+  }
+
+  function filterStores(area) {
+    const stores = document.querySelectorAll(".store");
+    stores.forEach(store => {
+      store.style.display =
+        store.dataset.area === area ? "block" : "none";
+    });
+  }
+
+  const savedArea = sessionStorage.getItem("blightArea");
+  if (savedArea) {
+    document.getElementById("areaText").innerText = savedArea + ", Vijayawada";
+    filterStores(savedArea);
+  }
+</script>
+
+</body>
+</html>

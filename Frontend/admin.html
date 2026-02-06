@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B-Light | Admin Dashboard</title>
+
+<style>
+*{box-sizing:border-box;font-family:Inter,system-ui}
+body{
+  margin:0;background:#f2f2f2;
+}
+header{
+  background:linear-gradient(90deg,#5c8d4f,#7bb16f);
+  color:#fff;padding:16px 20px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+header h2{margin:0;font-size:22px}
+header button{
+  background:#fff;color:#2e7d32;
+  border:none;padding:8px 14px;
+  border-radius:8px;cursor:pointer;font-weight:600;
+}
+.container{
+  padding:20px;max-width:1000px;margin:auto;
+}
+.cards{
+  display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap;
+}
+.card{
+  flex:1;min-width:180px;
+  background:#fff;padding:16px;
+  border-radius:14px;box-shadow:0 4px 12px rgba(0,0,0,.08);
+}
+.card.yellow{background:#ffbf00;color:#fff}
+.card.green{background:#e9f5e7}
+.card.orange{background:#fff3e0}
+
+.form-box, .table-box{
+  background:#fff;padding:20px;
+  border-radius:16px;margin-bottom:20px;
+  box-shadow:0 4px 12px rgba(0,0,0,.08);
+}
+.form-box h3{margin-top:0}
+
+input,select{
+  width:100%;padding:10px;margin-bottom:12px;
+  border-radius:8px;border:1px solid #ccc;
+}
+button.add{
+  background:#ffbf00;border:none;
+  padding:12px 20px;border-radius:10px;
+  font-weight:600;cursor:pointer;
+}
+
+table{
+  width:100%;border-collapse:collapse;
+}
+th,td{
+  padding:10px;text-align:left;
+}
+th{background:#f6f6f6}
+tr:not(:last-child){border-bottom:1px solid #eee}
+.action{
+  background:#e53935;color:#fff;
+  border:none;padding:6px 10px;
+  border-radius:6px;cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>B-light | Shop Admin</h2>
+  <button onclick="logout()">Logout</button>
+</header>
+
+<div class="container">
+
+  <!-- STATS -->
+  <div class="cards">
+    <div class="card yellow">
+      <h3>Add Product</h3>
+      <p>Manage your store items</p>
+    </div>
+    <div class="card green">
+      <h3 id="count">0</h3>
+      <p>Total Products</p>
+    </div>
+    <div class="card orange">
+      <h3>Orders</h3>
+      <p>Coming soon</p>
+    </div>
+  </div>
+
+  <!-- ADD PRODUCT -->
+  <div class="form-box">
+    <h3>Add New Product</h3>
+    <input id="pname" placeholder="Product Name">
+    <input id="price" placeholder="Price (₹)">
+    <select id="category">
+      <option>Shirt</option>
+      <option>Pant</option>
+      <option>Shoes</option>
+    </select>
+    <input id="stock" placeholder="Stock Quantity">
+    <button class="add" onclick="addProduct()">Add Product</button>
+  </div>
+
+  <!-- PRODUCT LIST -->
+  <div class="table-box">
+    <h3>My Products</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Price</th>
+          <th>Category</th>
+          <th>Stock</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="list"></tbody>
+    </table>
+    <h3>Orders</h3>
+    <div id="orders"></div>
+
+  </div>
+
+</div>
+
+<script>
+let products = JSON.parse(localStorage.getItem("blightProducts")) || [];
+
+function addProduct(){
+  const product={
+    name:pname.value,
+    price:price.value,
+    category:category.value,
+    stock:stock.value
+  };
+
+  if(!product.name||!product.price||!product.stock){
+    alert("Fill all details");return;
+  }
+
+  products.push(product);
+  localStorage.setItem("blightProducts",JSON.stringify(products));
+  pname.value=price.value=stock.value="";
+  render();
+}
+
+function render(){
+  list.innerHTML="";
+  products.forEach((p,i)=>{
+    list.innerHTML+=`
+      <tr>
+        <td>${p.name}</td>
+        <td>₹${p.price}</td>
+        <td>${p.category}</td>
+        <td>${p.stock}</td>
+        <td><button class="action" onclick="del(${i})">Delete</button></td>
+      </tr>`;
+  });
+  count.innerText=products.length;
+}
+
+function del(i){
+  products.splice(i,1);
+  localStorage.setItem("blightProducts",JSON.stringify(products));
+  render();
+}
+
+function logout(){
+  localStorage.removeItem("blightCurrentUser");
+  location.href="login.html";
+}
+
+render();
+    let orders = JSON.parse(localStorage.getItem("blightOrders")) || [];
+
+function renderOrders(){
+  const box = document.getElementById("orders");
+  box.innerHTML = "";
+
+  orders.forEach((o,i)=>{
+    box.innerHTML += `
+      <div class="card">
+        <b>${o.name}</b><br>
+        Price: ₹${o.price}<br>
+        Size: ${o.size}<br>
+        Status: ${o.status}<br><br>
+        ${
+          o.status === "Placed"
+          ? `<button onclick="markReady(${i})">Mark Ready</button>`
+          : ""
+        }
+      </div>`;
+  });
+}
+
+function markReady(i){
+  orders[i].status = "Ready";
+  localStorage.setItem("blightOrders", JSON.stringify(orders));
+  renderOrders();
+}
+
+renderOrders();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Order Placed | B-Light</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body{
+  margin:0;
+  font-family:Inter,Arial;
+  background:#f5f5f5;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:100vh;
+}
+.box{
+  background:#fff;
+  padding:30px;
+  border-radius:14px;
+  text-align:center;
+  width:85%;
+}
+h1{color:#0C831F}
+button{
+  margin-top:20px;
+  padding:14px;
+  width:100%;
+  border:none;
+  background:#0C831F;
+  color:white;
+  font-size:16px;
+  border-radius:10px;
+}
+.secondary{
+  background:#F8CB46;
+  color:#000;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <h1>🎉 Order Placed!</h1>
+  <p>Your order will be delivered in 30 mins</p>
+
+  <button onclick="track()">Track Order</button>
+  <button class="secondary" onclick="goHome()">Go Home</button>
+</div>
+
+<script>
+function track(){
+  window.location.href="order-status.html";
+}
+function goHome(){
+  window.location.href="index.html";
+}
+</script>
+
+</body>
+</html>

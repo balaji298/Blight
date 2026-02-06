@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login | B-Light</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family: Inter, Arial, sans-serif;
+  background:#f2f2f2;
+}
+
+.page{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.card{
+  background:#fff;
+  width:360px;
+  padding:28px 24px;
+  border-radius:16px;
+  box-shadow:0 8px 30px rgba(0,0,0,0.12);
+}
+
+.title{
+  text-align:center;
+  margin-bottom:6px;
+}
+
+.sub{
+  text-align:center;
+  color:#777;
+  margin-bottom:20px;
+  font-size:14px;
+}
+
+.form-input{
+  width:90%;
+  padding:14px;
+  margin-top:12px;
+  border-radius:10px;
+  border:1px solid #ddd;
+  font-size:14px;
+  outline:none;
+}
+
+.form-input.error{
+  border-color:red;
+}
+
+.form-btn{
+  width:100%;
+  padding:14px;
+  margin-top:18px;
+  background:#F8CB46;
+  border:none;
+  border-radius:12px;
+  font-size:16px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.error-text{
+  color:red;
+  font-size:12px;
+  margin-top:4px;
+}
+
+.link{
+  text-align:center;
+  margin-top:14px;
+  color:#0C831F;
+  cursor:pointer;
+  font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+  <div class="card">
+
+    <h2 class="title">Login to B-Light</h2>
+    <div class="sub">30-minute men's wear delivery</div>
+
+    <input id="email" class="form-input" placeholder="Mobile Number">
+    <div id="emailErr" class="error-text"></div>
+
+    <input id="password" type="password" class="form-input" placeholder="Password">
+    <div id="passErr" class="error-text"></div>
+
+    <button class="form-btn" onclick="login()">Login</button>
+
+    <div class="link" onclick="location.href='register.html'">
+      New user? Create account
+    </div>
+
+  </div>
+</div>
+
+<script>
+function clearErrors(){
+  email.classList.remove("error");
+  password.classList.remove("error");
+  emailErr.innerText = "";
+  passErr.innerText = "";
+}
+
+function login(){
+  clearErrors();
+
+  const email = document.getElementById("email");
+  const password = document.getElementById("password");
+
+  let valid = true;
+
+  if(!/^[0-9]{10}$/.test(email.value)){
+    email.classList.add("error");
+    emailErr.innerText = "Enter valid 10-digit mobile number";
+    valid = false;
+  }
+
+  if(password.value.length < 6){
+    password.classList.add("error");
+    passErr.innerText = "Password must be at least 6 characters";
+    valid = false;
+  }
+
+  if(!valid) return;
+
+  let users = JSON.parse(localStorage.getItem("users")) || [];
+  const user = users.find(
+    u => u.email === email.value && u.password === password.value
+  );
+
+  if(!user){
+    alert("Invalid login credentials");
+    return;
+  }
+
+  localStorage.setItem("blightUser", JSON.stringify(user));
+
+  if(user.role === "admin") location.href="admin.html";
+  else if(user.role === "delivery") location.href="delivery.html";
+  else location.href="index.html";
+}
+</script>
+
+</body>
+</html>

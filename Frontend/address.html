@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Select Address | Blight</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:Arial;background:#f5f5f5;margin:0}
+header{background:#F8CB46;padding:14px;font-weight:bold}
+.box{background:#fff;margin:10px;padding:14px;border-radius:8px}
+button{
+  width:100%;
+  padding:14px;
+  background:#0C831F;
+  color:white;
+  border:none;
+  font-size:16px;
+}
+input,textarea{
+  width:100%;
+  padding:10px;
+  margin:6px 0;
+}
+</style>
+</head>
+<body>
+
+<header>Delivery Address</header>
+
+<div class="box">
+  <input id="name" placeholder="Name">
+  <textarea id="addr" placeholder="Address"></textarea>
+  <input id="city" value="Vijayawada">
+  <input id="pin" placeholder="Pincode">
+</div>
+
+<div class="box">
+  <button onclick="saveAddress()">CONTINUE</button>
+</div>
+
+<script>
+function saveAddress() {
+  localStorage.setItem("address", JSON.stringify({
+    name: name.value,
+    addr: addr.value,
+    city: city.value,
+    pin: pin.value
+  }));
+  window.location.href = "order.html";
+}
+</script>
+
+</body>
+</html>

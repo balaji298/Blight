@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Blight | Profile</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: #FAFAFA;
+      color: #1C1C1C;
+    }
+
+    header {
+      background: #F8CB46;
+      padding: 14px 16px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .profile-card {
+      background: #fff;
+      margin: 20px;
+      padding: 20px;
+      border-radius: 18px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      text-align: center;
+    }
+
+    .avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: #F8CB46;
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      font-weight: 700;
+      cursor: pointer;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .camera {
+      position: absolute;
+      bottom: 4px;
+      right: 4px;
+      background: rgba(0,0,0,0.6);
+      color: #fff;
+      font-size: 12px;
+      padding: 4px 6px;
+      border-radius: 50%;
+    }
+
+    .name {
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .phone {
+      font-size: 14px;
+      color: #6B6B6B;
+      margin-top: 4px;
+    }
+
+    .btn {
+      margin-top: 14px;
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .edit {
+      background: #EDEDED;
+    }
+
+    .save {
+      background: #0C831F;
+      color: white;
+    }
+
+    .logout {
+      background: #F8CB46;
+    }
+
+    .edit-form {
+      display: none;
+      margin-top: 16px;
+      text-align: left;
+    }
+
+    .edit-form label {
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .edit-form input {
+      width: 100%;
+      padding: 10px;
+      margin: 6px 0 12px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>My Profile</header>
+
+<div class="profile-card">
+
+  <!-- PROFILE PIC -->
+  <div class="avatar" onclick="openFile()">
+    <img id="profileImg">
+    <span id="avatarText">U</span>
+    <div class="camera">📷</div>
+  </div>
+
+  <input type="file" id="fileInput" accept="image/*" hidden onchange="uploadPic()">
+
+  <div class="name" id="userName">User</div>
+  <div class="phone" id="userPhone"></div>
+
+  <button class="btn edit" onclick="openEdit()">Edit Profile</button>
+
+  <!-- EDIT FORM -->
+  <div class="edit-form" id="editForm">
+    <label>Name</label>
+    <input type="text" id="editName">
+
+    <label>Phone</label>
+    <input type="text" id="editPhone">
+
+    <button class="btn save" onclick="saveProfile()">Save Changes</button>
+  </div>
+
+  <button class="btn logout" onclick="logout()">Logout</button>
+</div>
+
+<script>
+  let user = JSON.parse(localStorage.getItem("blightUser")) || {
+    name: "User",
+    phone: "",
+    photo: ""
+  };
+
+  function loadProfile() {
+    document.getElementById("userName").innerText = user.name;
+    document.getElementById("userPhone").innerText = user.phone || "";
+
+    if (user.photo) {
+      document.getElementById("profileImg").src = user.photo;
+      document.getElementById("profileImg").style.display = "block";
+      document.getElementById("avatarText").style.display = "none";
+    } else {
+      document.getElementById("avatarText").innerText =
+        user.name.charAt(0).toUpperCase();
+    }
+  }
+
+  loadProfile();
+
+  function openFile() {
+    document.getElementById("fileInput").click();
+  }
+
+  function uploadPic() {
+    const file = document.getElementById("fileInput").files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      user.photo = reader.result;
+      localStorage.setItem("blightUser", JSON.stringify(user));
+      loadProfile();
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function openEdit() {
+    document.getElementById("editForm").style.display = "block";
+    document.getElementById("editName").value = user.name;
+    document.getElementById("editPhone").value = user.phone;
+  }
+
+  function saveProfile() {
+    user.name = document.getElementById("editName").value;
+    user.phone = document.getElementById("editPhone").value;
+    localStorage.setItem("blightUser", JSON.stringify(user));
+    loadProfile();
+    document.getElementById("editForm").style.display = "none";
+  }
+
+  function logout() {
+    localStorage.removeItem("blightUser");
+    window.location.href = "index.html";
+  }
+</script>
+
+</body>
+</html>

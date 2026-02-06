@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Register | B-Light</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family: Inter, Arial, sans-serif;
+  background:#f2f2f2;
+}
+
+.page{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.card{
+  background:#fff;
+  width:100%;
+  max-width:360px;
+  padding:28px 22px;
+  border-radius:16px;
+  box-shadow:0 8px 30px rgba(0,0,0,0.12);
+}
+
+.title{
+  text-align:center;
+  margin-bottom:6px;
+}
+
+.sub{
+  text-align:center;
+  color:#777;
+  margin-bottom:18px;
+  font-size:14px;
+}
+
+.form-input{
+  width:90%;
+  padding:14px;
+  margin-top:12px;
+  border-radius:10px;
+  border:1px solid #ddd;
+  font-size:14px;
+  outline:none;
+}
+
+.form-input.error{
+  border-color:red;
+}
+
+.form-select{
+  width:98%;
+  padding:14px;
+  margin-top:12px;
+  border-radius:10px;
+  border:1px solid #ddd;
+  font-size:14px;
+  background:#fff;
+}
+
+.pass-box{
+  position:relative;
+}
+
+.eye{
+  position:absolute;
+  right:14px;
+  top:50%;
+  transform:translateY(-50%);
+  cursor:pointer;
+  font-size:14px;
+  color:#666;
+}
+
+.form-btn{
+  width:100%;
+  padding:14px;
+  margin-top:18px;
+  background:#F8CB46;
+  border:none;
+  border-radius:12px;
+  font-size:16px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.error-text{
+  color:red;
+  font-size:12px;
+  margin-top:4px;
+}
+
+.link{
+  text-align:center;
+  margin-top:14px;
+  color:#0C831F;
+  cursor:pointer;
+  font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+  <div class="card">
+
+    <h2 class="title">Create B-Light Account</h2>
+    <div class="sub">30-minute men's wear delivery</div>
+
+    <input id="name" class="form-input" placeholder="Full Name">
+    <div id="nameErr" class="error-text"></div>
+
+    <input id="email" class="form-input" placeholder="Mobile Number">
+    <div id="emailErr" class="error-text"></div>
+
+    <div class="pass-box">
+      <input id="password" type="password" class="form-input" placeholder="Password">
+      <span class="eye" onclick="togglePass()">👁️</span>
+    </div>
+    <div id="passErr" class="error-text"></div>
+
+    <select id="role" class="form-select">
+      <option value="customer">Customer</option>
+      <option value="delivery">Delivery Boy</option>
+      <option value="admin">Admin</option>
+    </select>
+
+    <!-- ✅ type="button" prevents refresh -->
+    <button type="button" class="form-btn" onclick="register()">Register</button>
+
+    <div class="link" onclick="location.href='login.html'">
+      Already have account? Login
+    </div>
+
+  </div>
+</div>
+
+<script>
+function togglePass(){
+  const p = document.getElementById("password");
+  p.type = p.type === "password" ? "text" : "password";
+}
+
+function clearErrors(){
+  ["name","email","password"].forEach(id=>{
+    document.getElementById(id).classList.remove("error");
+  });
+  nameErr.innerText = "";
+  emailErr.innerText = "";
+  passErr.innerText = "";
+}
+
+function register(){
+  clearErrors();
+
+  const name = document.getElementById("name");
+  const email = document.getElementById("email");
+  const password = document.getElementById("password");
+  const role = document.getElementById("role").value;
+
+  let valid = true;
+
+  if(name.value.length < 3){
+    name.classList.add("error");
+    nameErr.innerText = "Name must be at least 3 characters";
+    valid = false;
+  }
+
+  if(!/^[0-9]{10}$/.test(email.value)){
+    email.classList.add("error");
+    emailErr.innerText = "Enter valid 10-digit mobile number";
+    valid = false;
+  }
+
+  if(password.value.length < 6){
+    password.classList.add("error");
+    passErr.innerText = "Password must be at least 6 characters";
+    valid = false;
+  }
+
+  if(!valid) return;
+
+  let users = JSON.parse(localStorage.getItem("users")) || [];
+
+  if(users.find(u => u.email === email.value)){
+    alert("User already exists");
+    return;
+  }
+
+  users.push({
+    name: name.value,
+    email: email.value,
+    password: password.value,
+    role
+  });
+
+  localStorage.setItem("users", JSON.stringify(users));
+  alert("Registration successful");
+  location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

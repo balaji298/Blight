@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Order Summary | B-light</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{margin:0;font-family:Inter,Arial;background:#f5f5f5}
+header{background:#F8CB46;padding:14px;font-weight:bold}
+.section{background:#fff;margin:10px;padding:14px;border-radius:8px}
+.product{display:flex;gap:12px}
+.product img{width:80px;height:110px;object-fit:contain}
+.price{font-size:18px;font-weight:bold}
+.price-row{display:flex;justify-content:space-between;margin:6px 0}
+.footer{position:fixed;bottom:0;width:100%;background:#fff;border-top:1px solid #ddd;padding:12px}
+.footer button{width:100%;background:#0C831F;color:white;border:none;padding:14px;font-size:18px;border-radius:6px}
+</style>
+</head>
+
+<body>
+
+<header>← Order Summary</header>
+
+<div class="section">
+  <h3>Product</h3>
+  <div class="product">
+    <img id="img">
+    <div>
+      <p id="name"></p>
+      <p>Size: <b id="size"></b></p>
+      <p class="price">₹<span id="price"></span></p>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>Price Details</h3>
+  <div class="price-row">
+    <span>Item Price</span>
+    <span>₹<span id="price2"></span></span>
+  </div>
+  <div class="price-row">
+    <span>Delivery Fee</span>
+    <span>₹30</span>
+  </div>
+  <hr>
+  <div class="price-row">
+    <b>Total Payable</b>
+    <b>₹<span id="total"></span></b>
+  </div>
+</div>
+
+<div class="footer">
+  <button onclick="placeOrder()">PLACE ORDER</button>
+</div>
+
+<script>
+const cartItem = JSON.parse(localStorage.getItem("cartItem"));
+if(!cartItem){ location.href="index.html"; }
+
+document.getElementById("name").innerText = cartItem.name;
+document.getElementById("size").innerText = cartItem.size;
+document.getElementById("price").innerText = cartItem.price;
+document.getElementById("price2").innerText = cartItem.price;
+document.getElementById("img").src = cartItem.image;
+
+const deliveryFee = 30;
+document.getElementById("total").innerText = cartItem.price + deliveryFee;
+
+function placeOrder(){
+  const order = {
+    id: "BL" + Date.now(),
+    name: cartItem.name,
+    price: cartItem.price,
+    size: cartItem.size,
+    image: cartItem.image,
+    status: "Order Placed",
+    time: new Date().toLocaleTimeString()
+  };
+
+  localStorage.setItem("currentOrder", JSON.stringify(order));
+  localStorage.removeItem("cartItem");
+
+  window.location.href = "success.html";
+}
+</script>
+
+</body>
+</html>

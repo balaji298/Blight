@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B-Light | Delivery Dashboard</title>
+
+<style>
+*{box-sizing:border-box;font-family:Inter,system-ui}
+body{margin:0;background:#f2f2f2}
+header{
+  background:linear-gradient(90deg,#0c831f,#4caf50);
+  color:#fff;padding:16px 20px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+header h2{margin:0;font-size:22px}
+header button{
+  background:#fff;color:#0c831f;
+  border:none;padding:8px 14px;
+  border-radius:8px;cursor:pointer;font-weight:600;
+}
+.container{
+  max-width:900px;margin:auto;padding:20px;
+}
+.card{
+  background:#fff;padding:18px;
+  border-radius:16px;margin-bottom:16px;
+  box-shadow:0 4px 12px rgba(0,0,0,.08);
+}
+.card h3{margin:0 0 6px}
+.status{font-size:14px;color:#555}
+.actions{margin-top:12px}
+.actions button{
+  padding:8px 14px;border:none;
+  border-radius:8px;cursor:pointer;
+  font-weight:600;margin-right:8px;
+}
+.accept{background:#ffbf00}
+.update{background:#0c831f;color:#fff}
+.empty{
+  text-align:center;color:#777;margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>B-light | Delivery</h2>
+  <button onclick="logout()">Logout</button>
+</header>
+
+<div class="container">
+  <h3>Available Orders</h3>
+  <div id="orders"></div>
+</div>
+
+<script>
+let orders = JSON.parse(localStorage.getItem("blightOrders")) || [];
+
+function render(){
+  const box = document.getElementById("orders");
+  box.innerHTML = "";
+
+  const available = orders.filter(o => o.status === "Ready");
+
+  if(available.length === 0){
+    box.innerHTML = "<div class='empty'>No orders available</div>";
+    return;
+  }
+
+  available.forEach(o=>{
+    box.innerHTML += `
+      <div class="card">
+        <h3>${o.name}</h3>
+        <div class="status">
+          Price: ₹${o.price}<br>
+          Size: ${o.size}<br>
+          Status: ${o.status}
+        </div>
+        <div class="actions">
+          <button class="accept" onclick="accept('${o.id}')">Accept</button>
+        </div>
+      </div>`;
+  });
+}
+
+function accept(id){
+  orders = orders.map(o=>{
+    if(o.id === id) o.status = "Delivered";
+    return o;
+  });
+  localStorage.setItem("blightOrders", JSON.stringify(orders));
+  render();
+}
+
+function logout(){
+  location.href="login.html";
+}
+
+render();
+</script>
+
+
+</body>
+</html>
